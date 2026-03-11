@@ -1,0 +1,73 @@
+Analyzing OptimizedEdgeMind...                                  
+
+   info - The file name 'Untitled-1.dart' isn't a lower_case_with_underscores identifier - Untitled-1.dart:1:1 - file_names
+  error - Target of URI doesn't exist: '../../services/network_download_service.dart' - Untitled-1.dart:4:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: '../../services/logger.dart' - Untitled-1.dart:5:8 - uri_does_not_exist
+  error - The method 'NetworkDownloadService' isn't defined for the type '_ModelDownloadScreenState' - Untitled-1.dart:15:28 - undefined_method
+  error - Undefined name 'LogService' - Untitled-1.dart:46:7 - undefined_identifier
+   info - Don't use 'BuildContext's across async gaps - Untitled-1.dart:64:22 - use_build_context_synchronously
+  error - Undefined name 'filePath' - lib\src\app.dart:254:65 - undefined_identifier
+   info - Use 'isNotEmpty' instead of 'length' to test whether the collection is empty - lib\src\app.dart:310:20 - prefer_is_empty
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\app.dart:441:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\app.dart:592:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\aurora_background.dart:20:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\aurora_background.dart:28:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\aurora_background.dart:36:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_header.dart:17:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_header.dart:19:54 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\src\components\chat_input.dart:86:35 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:154:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:205:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:207:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:249:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:251:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:280:55 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:283:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:317:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:319:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:375:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_input.dart:377:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:87:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:88:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:108:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:114:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:122:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:144:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:146:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:171:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\chat_message.dart:187:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\glass_container.dart:24:29 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\voice_recording_modal.dart:50:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\voice_recording_modal.dart:53:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\voice_recording_modal.dart:80:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\voice_recording_modal.dart:113:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\components\voice_recording_modal.dart:116:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\history_screen.dart:76:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\history_screen.dart:77:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\history_screen.dart:81:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\history_screen.dart:82:42 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\reset_pin_screen.dart:111:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\reset_pin_screen.dart:114:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\reset_pin_screen.dart:117:56 - deprecated_member_use
+warning - The value of the field '_documentFolder' isn't used - lib\src\screens\settings_screen.dart:24:10 - unused_field
+warning - The value of the field '_indexedFiles' isn't used - lib\src\screens\settings_screen.dart:26:16 - unused_field
+warning - The value of the field '_loadingFiles' isn't used - lib\src\screens\settings_screen.dart:27:8 - unused_field
+warning - The declaration '_addGlobalDocument' isn't referenced - lib\src\screens\settings_screen.dart:78:16 - unused_element
+   info - Don't use 'BuildContext's across async gaps - lib\src\screens\settings_screen.dart:85:28 - use_build_context_synchronously
+warning - The declaration '_clearGlobalKnowledge' isn't referenced - lib\src\screens\settings_screen.dart:98:16 - unused_element
+warning - The declaration '_getFileIcon' isn't referenced - lib\src\screens\settings_screen.dart:248:12 - unused_element
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\splash_screen.dart:95:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\splash_screen.dart:120:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\splash_screen.dart:152:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\splash_screen.dart:168:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\splash_screen.dart:187:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\src\screens\splash_screen.dart:216:41 - deprecated_member_use
+  error - The method 'warn' isn't defined for the type 'LogService' - lib\src\services\ai_channel_service.dart:37:20 - undefined_method
+warning - The declaration '_mimeFromPath' isn't referenced - lib\src\services\file_processor.dart:90:10 - unused_element
+warning - Unused import: 'dart:typed_data' - lib\src\services\image_processor.dart:2:8 - unused_import
+   info - Use 'const' with the constructor to improve performance - lib\src\services\network_download_service.dart:101:30 - prefer_const_constructors
+warning - The value of the local variable 'size' isn't used - lib\src\services\network_download_service.dart:138:13 - unused_local_variable
+   info - 'cancelOnError' is deprecated and shouldn't be used. Use SpeechListenOptions.cancelOnError instead - lib\src\services\voice_service.dart:61:7 - deprecated_member_use
+   info - 'partialResults' is deprecated and shouldn't be used. Use SpeechListenOptions.partialResults instead - lib\src\services\voice_service.dart:62:7 - deprecated_member_use
+
+69 issues found. (ran in 3.9s)

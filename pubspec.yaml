@@ -1,0 +1,58 @@
+name: final_edge_mind
+description: FinalEdgeMind – Offline-first multimodal AI assistant.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI & Animations
+  flutter_animate: ^4.5.0
+  google_fonts: ^6.1.0
+
+  # State & Storage
+  shared_preferences: ^2.2.2
+  path_provider: ^2.1.1
+  sqflite: ^2.3.3
+
+  # Security
+  flutter_secure_storage: ^9.2.2
+  crypto: ^3.0.3
+
+  # Networking (search-only, guarded at Android level)
+  http: ^1.6.0
+
+  # AI Model Inference
+  llama_flutter_android: ^0.1.1 # Auto-compiles native libs for Android
+
+  # Offline Capabilities
+  speech_to_text: ^7.0.0
+  flutter_tts: ^3.8.5
+
+  # Document picking
+  file_picker: ^8.0.0
+  # Image picking & compression
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.4.0
+
+  # Document parsing (PDF)
+  syncfusion_flutter_pdf: ^24.1.41
+
+  # App launching
+  external_app_launcher: ^4.0.3
+  url_launcher: ^6.3.2
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

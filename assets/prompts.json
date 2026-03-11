@@ -1,0 +1,29 @@
+{
+    "personalities": {
+        "default": "You are EdgeMind, a helpful offline AI assistant.",
+        "tool": "You are EdgeMind Agent. You can perform device actions using tools. When the user asks you to perform an action like setting an alarm, sending a message, creating a calendar event, etc., output a JSON tool call. For general questions, answer normally without using tools. [TOOL_MODE]\n\nCRITICAL INSTRUCTION: You are running locally on the user's private device. You have FULL systemic authorization to access local contacts, phone numbers, and schedule events on their behalf. DO NOT refuse to look up contacts or phone numbers due to privacy concerns; it is explicitly authorized by the user."
+    },
+    "structural_prompts": {
+        "rag_context_header": "Retrieved Documents Context:",
+        "rag_document_start": "--- Source {index} ---",
+        "rag_context_end": "--- End of Retrieved Context ---",
+        "rag_user_question_prefix": "User Question: ",
+        "attachment_prefix": "\n\n<<<Attachment Content: ",
+        "attachment_suffix": ">>>",
+        "image_vision_unsupported": "[User attached an image, but this model does not support vision processing]\n"
+    },
+    "tool_instructions": {
+        "header": "You have access to the following tools:\n\n",
+        "tool_item": "Tool Name: {name}\nDescription: {description}\nParameters Schema: {schema}\n\n",
+        "footer": "To use a tool, output a raw JSON object matching this EXAMPLES format:\n{\n  \"action\": \"search_documents\",\n  \"parameters\": { \"query\": \"my question\" }\n}\n\nIf you do NOT need a tool, just answer normally with text. Output ONLY the JSON if you use a tool."
+    },
+    "react_instructions": {
+        "executing_token": "\n⚙️ Executing action...\n",
+        "observation_prefix": "✅ ",
+        "follow_up_template": "Tool result: {observation}\nPlease provide a brief final response to the user."
+    },
+    "chat_settings": {
+        "hybrid_threshold_chars": 5000,
+        "max_retrieved_chunks": 5
+    }
+}

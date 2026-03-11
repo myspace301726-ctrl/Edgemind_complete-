@@ -1,0 +1,29 @@
+Running Gradle task 'assembleRelease'...                        
+lib/src/screens/settings_screen.dart:47:25: Error: The method 'getExternalStorageDirectory' isn't defined for the type '_SettingsScreenState'.
+ - '_SettingsScreenState' is from 'package:final_edge_mind/src/screens/settings_screen.dart' ('lib/src/screens/settings_screen.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'getExternalStorageDirectory'.
+      final ext = await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory();
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lib/src/screens/settings_screen.dart:47:64: Error: The method 'getApplicationDocumentsDirectory' isn't defined for the type '_SettingsScreenState'.
+ - '_SettingsScreenState' is from 'package:final_edge_mind/src/screens/settings_screen.dart' ('lib/src/screens/settings_screen.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'getApplicationDocumentsDirectory'.
+      final ext = await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory();
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildRelease'.
+> Process 'command 'C:\Users\cgedg\Downloads\develop\flutter\bin\flutter.bat'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 20s
+Running Gradle task 'assembleRelease'...                           20.4s
+Gradle task assembleRelease failed with exit code 1

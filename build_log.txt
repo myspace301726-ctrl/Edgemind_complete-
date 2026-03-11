@@ -1,0 +1,24 @@
+Running Gradle task 'assembleDebug'...                          
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:checkDebugAarMetadata'.
+> Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+   > Could not find cz.adaptech.tesseract4android:tesseract4android:4.3.0.
+     Searched in the following locations:
+       - https://dl.google.com/dl/android/maven2/cz/adaptech/tesseract4android/tesseract4android/4.3.0/tesseract4android-4.3.0.pom
+       - https://repo.maven.apache.org/maven2/cz/adaptech/tesseract4android/tesseract4android/4.3.0/tesseract4android-4.3.0.pom
+       - https://storage.googleapis.com/download.flutter.io/cz/adaptech/tesseract4android/tesseract4android/4.3.0/tesseract4android-4.3.0.pom
+     Required by:
+         project :app
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9s
+Running Gradle task 'assembleDebug'...                             10.4s
+Gradle task assembleDebug failed with exit code 1

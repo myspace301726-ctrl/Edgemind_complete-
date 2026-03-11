@@ -1,0 +1,49 @@
+--------- beginning of main
+03-04 13:42:45.145 28335 28358 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+03-04 13:42:50.051 28335 28335 D LiteRTEngine: All session caches cleared
+03-04 13:42:50.051 28335 28464 I LiteRTEngine: Found model: model.litertlm (4691 MB)
+03-04 13:42:50.051 28335 28464 I LiteRTEngine: Initializing LiteRT-LM Engine with: model.litertlm
+03-04 13:42:51.004 28335 28464 I LiteRTEngine: LiteRT-LM Engine Initialized Successfully!
+03-04 13:42:52.578 28335 28335 D LiteRTEngine: All session caches cleared
+03-04 13:42:55.123 28335 28464 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:42:55.134 28335 28464 D LiteRTEngine: Created fresh conversation
+03-04 13:42:55.134 28335 28464 D LiteRTEngine: Mode: CHAT | Parts: 1 | HasImage: false
+03-04 13:43:02.379 28335 28464 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:43:02.384 28335 28464 D LiteRTEngine: Created fresh conversation
+03-04 13:43:02.384 28335 28464 D LiteRTEngine: Mode: CHAT | Parts: 1 | HasImage: false
+03-04 13:43:29.537 28335 28464 E VectorStore: Error getting hash: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:43:30.787 28335 28464 I DocumentIndexer: Indexing 72 Parent chunks from /data/user/0/com.finaledgemind.final_edge_mind/cache/file_picker/1772611992202/medical_report_test.pdf
+03-04 13:43:31.096 28335 28464 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:43:31.101 28335 28464 D LiteRTEngine: Created fresh conversation
+03-04 13:43:31.101 28335 28464 D LiteRTEngine: Mode: CHAT | Parts: 1 | HasImage: false
+03-04 13:44:21.371 28335 28335 E VectorStore: Error getting indexed files: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:22.746 28335 28335 E VectorStore: Error getting indexed files: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:31.942 28335 28464 E VectorStore: Error getting hash: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:33.030 28335 28464 I DocumentIndexer: Indexing 72 Parent chunks from /data/user/0/com.finaledgemind.final_edge_mind/cache/file_picker/1772612071851/medical_report_test.pdf
+03-04 13:44:33.035 28335 28465 E VectorStore: Error getting hash: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:33.044 28335 28465 I DocumentIndexer: Indexing 3 Parent chunks from /data/user/0/com.finaledgemind.final_edge_mind/cache/file_picker/1772612071892/Pune_One_Page_Game.pdf
+03-04 13:44:33.047 28335 28465 E VectorStore: Error getting hash: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:33.090 28335 28465 I DocumentIndexer: Indexing 3 Parent chunks from /data/user/0/com.finaledgemind.final_edge_mind/cache/file_picker/1772612071907/Boarding Pass-Delhi to Pune.pdf
+03-04 13:44:33.093 28335 28465 E VectorStore: Error getting hash: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:33.123 28335 28465 I DocumentIndexer: Indexing 4 Parent chunks from /data/user/0/com.finaledgemind.final_edge_mind/cache/file_picker/1772612071914/SA2 Schedule 2026.pdf
+03-04 13:44:33.129 28335 28335 E VectorStore: Error getting indexed files: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:39.669 28335 28335 D LiteRTEngine: All session caches cleared
+03-04 13:44:48.502 28335 28465 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:44:48.548 28335 28465 D LiteRTEngine: Created fresh conversation
+03-04 13:44:48.549 28335 28465 D LiteRTEngine: Mode: CHAT | Parts: 1 | HasImage: false
+03-04 13:45:08.153 28335 28465 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:45:08.164 28335 28465 D LiteRTEngine: Created fresh conversation
+03-04 13:45:08.164 28335 28465 D LiteRTEngine: Mode: CHAT | Parts: 1 | HasImage: false
+03-04 13:45:44.305 28335 28335 D LiteRTEngine: All session caches cleared
+03-04 13:45:59.844 28335 28335 D LiteRTEngine: All session caches cleared
+03-04 13:46:10.742 28335 28465 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:46:10.747 28335 28465 D LiteRTEngine: Created fresh conversation
+03-04 13:46:10.748 28335 28465 D LiteRTEngine: Mode: TOOL | Parts: 1 | HasImage: false
+03-04 13:47:22.626 28335 28465 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:47:22.638 28335 28465 D LiteRTEngine: Created fresh conversation
+03-04 13:47:22.638 28335 28465 D LiteRTEngine: Mode: TOOL | Parts: 1 | HasImage: false
+03-04 13:48:08.663 28335 28335 D LiteRTEngine: All session caches cleared
+03-04 13:48:32.968 28335 28465 W VectorStore: FTS pre-filter failed: no such module: fts5 (code 1 SQLITE_ERROR[1])
+03-04 13:48:32.971 28335 28465 D LiteRTEngine: Created fresh conversation
+03-04 13:48:32.976 28335 28465 I LiteRTEngine: Image loaded: 1772612302251_compressed.jpg (22 KB, 256x299 → 256x299)
+03-04 13:48:32.976 28335 28465 D LiteRTEngine: Mode: CHAT | Parts: 2 | HasImage: true
