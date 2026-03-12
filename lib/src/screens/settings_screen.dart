@@ -22,7 +22,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   double _temperature = 0.7;
   double _fontSize = 14.0;
   String _documentFolder = '';
-  final List<String> _models = [];
+  final List<Map<String, String>> _models = [];
   List<String> _indexedFiles = [];
   bool _loadingFiles = false;
 
@@ -51,15 +51,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final ext = await getExternalStorageDirectory() ?? await getApplicationDocumentsDirectory();
       final dir = Directory('${ext.path}/em_models');
       if (await dir.exists()) {
-        for (final file in dir.listSync()) {
-          final path = file.path.toLowerCase();
-          if (path.endsWith('.tflite') || path.endsWith('.litertlm') || path.endsWith('.task')) {
-            _models.add(file.path.split('/').last);
+        for (final entry in dir.listSync()) {
+          final lowerPath = entry.path.toLowerCase();
+          if (lowerPath.endsWith('.tflite') || lowerPath.endsWith('.litertlm') || lowerPath.endsWith('.task')) {
+            try {
+              final file = File(entry.path);
+              final sizeBytes = file.lengthSync();
+              final sizeMB = (sizeBytes / 1024 / 1024).toStringAsFixed(0);
+              final name = entry.uri.pathSegments.last;
+              _models.add({
+                'name': name,
+                'path': entry.path,
+                'sizeMB': sizeMB,
+              });
+            } catch (_) {}
           }
         }
       }
     } catch (_) {}
-    setState(() {});
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadIndexedFiles() async {
@@ -119,6 +129,81 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _loadIndexedFiles(); // Refresh
       }
     }
+  }
+
+  Future<void> _deleteModel(String path, String name, String sizeMB) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF142535),
+        title: const Text('Delete Model', style: TextStyle(color: Colors.white)),
+        content: Text('Delete "$name" ($sizeMB MB)? This will free up storage space.', style: const TextStyle(color: Colors.white70)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete', style: TextStyle(color: Colors.redAccent)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      try {
+        await File(path).delete();
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Deleted $name — freed $sizeMB MB')));
+          _loadModels();
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to delete: $e')));
+        }
+      }
+    }
+  }
+
+  void _showKeepOrDeleteDialog() {
+    // Show after returning from model download, if multiple models exist
+    if (_models.length <= 1) return;
+    
+    // Find non-active models (all except first)
+    final oldModels = _models.sublist(1);
+    final totalOldSizeMB = oldModels.fold<int>(0, (sum, m) => sum + (int.tryParse(m['sizeMB'] ?? '0') ?? 0));
+    
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF142535),
+        title: const Text('Multiple Models Found', style: TextStyle(color: Colors.white)),
+        content: Text(
+          'You have ${oldModels.length} old model(s) taking up ~$totalOldSizeMB MB.\n\nWould you like to keep them or delete to free space?',
+          style: const TextStyle(color: Colors.white70),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Keep All'),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(ctx);
+              for (final m in oldModels) {
+                try {
+                  await File(m['path']!).delete();
+                } catch (_) {}
+              }
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Deleted ${oldModels.length} old model(s) — freed ~$totalOldSizeMB MB')),
+                );
+                _loadModels();
+              }
+            },
+            child: const Text('Delete Old Models', style: TextStyle(color: Colors.redAccent)),
+          ),
+        ],
+      ),
+    );
   }
 
   void _changePin() async {
@@ -209,16 +294,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const Text('Local Models', style: TextStyle(color: Colors.white)),
                 const SizedBox(height: 8),
                 if (_models.isEmpty) const Text('No models found.', style: TextStyle(color: Colors.white54, fontSize: 13)),
-                ..._models.map((m) => ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.memory, color: Color(0xFF468F82)),
-                  title: Text(m, style: const TextStyle(color: Colors.white)),
-                  subtitle: const Text('Local Model', style: TextStyle(color: Colors.white54)),
-                )),
+                ..._models.asMap().entries.map((entry) {
+                  final i = entry.key;
+                  final m = entry.value;
+                  final isFirst = i == 0;
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      Icons.memory,
+                      color: isFirst ? const Color(0xFF468F82) : Colors.white38,
+                    ),
+                    title: Text(
+                      m['name'] ?? '',
+                      style: TextStyle(
+                        color: isFirst ? Colors.white : Colors.white70,
+                        fontWeight: isFirst ? FontWeight.bold : FontWeight.normal,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${m['sizeMB']} MB${isFirst ? ' • Active' : ''}',
+                      style: TextStyle(
+                        color: isFirst ? const Color(0xFF468F82) : Colors.white54,
+                        fontSize: 12,
+                      ),
+                    ),
+                    trailing: !isFirst ? IconButton(
+                      icon: const Icon(Icons.delete_outline, color: Colors.white38, size: 20),
+                      onPressed: () => _deleteModel(m['path']!, m['name']!, m['sizeMB']!),
+                    ) : null,
+                  );
+                }),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
                   onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ModelDownloadScreen()));
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const ModelDownloadScreen(isFromSettings: true)),
+                    ).then((_) {
+                      _loadModels();
+                      // Fix 11: If new model added and old ones exist, prompt to keep/delete
+                      if (_models.length > 1) {
+                        _showKeepOrDeleteDialog();
+                      }
+                    });
                   },
                   icon: const Icon(Icons.cloud_download, color: Colors.white),
                   label: const Text('Add Model via URL', style: TextStyle(color: Colors.white)),

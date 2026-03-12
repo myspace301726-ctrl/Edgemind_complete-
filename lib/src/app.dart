@@ -92,6 +92,7 @@ class _ChatAppState extends State<ChatApp> {
       _showCancelPrompt();
       return;
     }
+    VoiceService().stop();
     await AiChannelService().resetContextCache();
     final messages = await DatabaseService().loadMessages(sessionId);
     setState(() {
@@ -106,6 +107,7 @@ class _ChatAppState extends State<ChatApp> {
       _showCancelPrompt();
       return;
     }
+    VoiceService().stop();
     await AiChannelService().resetContextCache();
     setState(() {
       _currentSessionId = null;
@@ -225,6 +227,17 @@ class _ChatAppState extends State<ChatApp> {
       }
     }
 
+    // Helper: check if extracted text is a status/error message (not actual document content)
+    bool _isStatusMessage(String text) {
+      return text.startsWith('[Document indexed') ||
+             text.startsWith('[Document content updated') ||
+             text.startsWith('[ℹ️') ||
+             text.startsWith('[⚠️') ||
+             text.startsWith('[ERROR') ||
+             text.startsWith('[Index Status') ||
+             text.startsWith('[Indexing failed');
+    }
+
     // 1. Ensure session before processing attachments so we have an ID for RAG
     if (_currentSessionId == null) {
       _currentSessionId = await DatabaseService().createSession(
@@ -235,6 +248,9 @@ class _ChatAppState extends State<ChatApp> {
 
     String augmentedContent = text;
     String? imagePath;
+
+    // Fix 16: Stop any ongoing TTS when user sends a new message
+    VoiceService().stop();
 
     // Hard state machine: RETRIEVING first (for documents)
     setState(() => _chatState = ChatState.retrieving);
@@ -252,7 +268,17 @@ class _ChatAppState extends State<ChatApp> {
           // Large file was auto-indexed into the session. 
           // We don't inject text directly to keep the prompt slim.
           LogService.info('[App] Large attachment detected for ${a.name}, will use session retrieval.');
-        } else if (!extracted.startsWith('[Document indexed')) {
+        } else if (_isStatusMessage(extracted)) {
+          // Status/error messages — show as SnackBar but don't inject into prompt
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(extracted.replaceAll(RegExp(r'[\[\]⚠️ℹ️]'), '').trim()),
+                duration: const Duration(seconds: 4),
+              ),
+            );
+          }
+        } else {
           final structural = AiChannelService().promptConfig['structural_prompts'] ?? {};
           final prefix = structural['attachment_prefix'] ?? '\n\n<<<Attachment Content: ';
           final suffix = structural['attachment_suffix'] ?? '>>>';
@@ -354,6 +380,7 @@ class _ChatAppState extends State<ChatApp> {
           retrievedContext: retrievedContext,
           systemPrompt: systemPrompt,
           temperature: temperature,
+          sessionId: _currentSessionId,
         )) {
           if (!mounted || _chatState == ChatState.idle) break; // Check cancel
           

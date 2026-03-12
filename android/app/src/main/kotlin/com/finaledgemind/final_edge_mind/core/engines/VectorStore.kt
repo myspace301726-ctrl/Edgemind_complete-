@@ -172,7 +172,10 @@ class VectorStore(private val context: Context) : SQLiteOpenHelper(context, "em_
 
     /** Return top-K chunks by hybrid search (Dense Cosine + Sparse BM25 + RRF). */
     fun query(queryStr: String, queryVector: FloatArray, topK: Int, targetSessionId: String? = null): List<VectorChunk> {
-        val sId = targetSessionId ?: GLOBAL_RAG_SESSION_ID
+        val sIds = mutableListOf(GLOBAL_RAG_SESSION_ID)
+        if (targetSessionId != null && targetSessionId != GLOBAL_RAG_SESSION_ID) {
+            sIds.add(targetSessionId)
+        }
         
         // 8️⃣ Memory Guard: Reduce topK if device is low on RAM
         var dynamicTopK = topK
@@ -189,24 +192,17 @@ class VectorStore(private val context: Context) : SQLiteOpenHelper(context, "em_
             Log.e(TAG, "Memory check failed: ${e.message}")
         }
 
-        val denseResults = queryDense(queryStr, queryVector, sId)
-        val sparseResults = querySparse(queryStr, sId)
+        val denseResults = queryDense(queryStr, queryVector, sIds)
+        val sparseResults = querySparse(queryStr, sIds)
         return applyRRF(denseResults, sparseResults, dynamicTopK)
     }
 
-    private fun queryDense(queryStr: String, queryVector: FloatArray, targetSessionId: String): List<VectorChunk> {
-        // O7: Pre-filter with FTS to reduce cosine similarity computations
-        val candidateIds = getFtsPreFilterIds(queryStr, targetSessionId, 100)
-        
-        val query = if (candidateIds != null && candidateIds.isNotEmpty()) {
-            val idList = candidateIds.joinToString(",")
-            "SELECT id, embedding FROM $TABLE_VECTORS WHERE session_id = ? AND id IN ($idList)"
-        } else {
-            "SELECT id, embedding FROM $TABLE_VECTORS WHERE session_id = ?"
-        }
+    private fun queryDense(queryStr: String, queryVector: FloatArray, sessionIds: List<String>): List<VectorChunk> {
+        val placeholders = sessionIds.joinToString(",") { "?" }
+        val query = "SELECT id, embedding FROM $TABLE_VECTORS WHERE session_id IN ($placeholders)"
         
         val scores = mutableListOf<Pair<Long, Float>>()
-        val cursor = readableDatabase.rawQuery(query, arrayOf(targetSessionId))
+        val cursor = readableDatabase.rawQuery(query, sessionIds.toTypedArray())
         try {
             cursor.use {
                 while (it.moveToNext()) {
@@ -249,41 +245,32 @@ class VectorStore(private val context: Context) : SQLiteOpenHelper(context, "em_
         return null
     }
 
-    private fun querySparse(queryStr: String, targetSessionId: String): List<VectorChunk> {
-        // FTS5 BM25 search
+    private fun querySparse(queryStr: String, sessionIds: List<String>): List<VectorChunk> {
+        val results = mutableListOf<VectorChunk>()
         val safeQuery = queryStr.replace(Regex("[^a-zA-Z0-9 ]"), "").trim()
         if (safeQuery.isBlank()) return emptyList()
         val ftsQuery = safeQuery.split(" ").joinToString(" OR ") { "$it*" }
-        
-        try {
-            // Android Support: Removed bm25() and ORDER BY score to support older Android SQLite instances.
-            // Items are returned in default FTS MATCH order. The RRF algorithm handles merging.
-            val query = """
-                SELECT vector_id, session_id, content
-                FROM $TABLE_FTS 
-                WHERE $TABLE_FTS MATCH ? 
-                AND session_id = ?
-                LIMIT 50
-            """.trimIndent()
 
-            val cursor = readableDatabase.rawQuery(query, arrayOf(ftsQuery, targetSessionId))
-            val results = mutableListOf<VectorChunk>()
+        try {
+            val placeholders = sessionIds.joinToString(",") { "?" }
+            val query = "SELECT vector_id, session_id, content FROM $TABLE_FTS WHERE $TABLE_FTS MATCH ? AND session_id IN ($placeholders) LIMIT 50"
             
-            cursor.use {
-                while (it.moveToNext()) {
-                    val id = it.getLong(0)
-                    val sid = it.getString(1)
-                    val content = it.getString(2)
-                    // FTS5 bm25 not reliably supported, use arbitrary score. RRF relies on list index.
-                    val score = 1.0f 
-                    results.add(VectorChunk(id, sid, content, score = score))
+            val args = mutableListOf<String>()
+            args.add(ftsQuery)
+            args.addAll(sessionIds)
+
+            readableDatabase.rawQuery(query, args.toTypedArray()).use { cursor ->
+                while (cursor.moveToNext()) {
+                    val id = cursor.getLong(0)
+                    val sid = cursor.getString(1)
+                    val content = cursor.getString(2)
+                    results.add(VectorChunk(id, sid, content))
                 }
             }
-            return results
-        } catch (e: Exception) {
-            Log.w(TAG, "Sparse search failed (fallback to dense-only): ${e.message}")
-            return emptyList()
+        } catch (e: Throwable) {
+            Log.e(TAG, "querySparse failed: ${e.message}")
         }
+        return results
     }
 
     private fun applyRRF(dense: List<VectorChunk>, sparse: List<VectorChunk>, topK: Int): List<VectorChunk> {

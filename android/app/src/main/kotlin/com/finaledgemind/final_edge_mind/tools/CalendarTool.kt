@@ -8,7 +8,7 @@ import java.util.Calendar
 
 class CalendarTool(private val context: Context) : AgentTool {
     
-    override val name = "create_calendar_event"
+    override val name = "add_calendar_event"
     
     override val description = "Creates an event in the user's default calendar app. Used for scheduling meetings, reminders, or blocking time."
     

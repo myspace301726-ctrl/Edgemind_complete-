@@ -31,7 +31,7 @@ class WhatsAppTool(private val context: Context) : AgentTool {
             val rawNumberStr = params.getString("phone_number")
             
             if (rawNumberStr.any { it.isLetter() }) {
-                return "Error: '$rawNumberStr' looks like a name, not a valid phone number. You MUST use the 'search_contacts' tool first to find the phone number for this person before sending a WhatsApp message."
+                return "Error: '$rawNumberStr' is a name, not a phone number. You MUST call search_contacts first: {\"action\": \"search_contacts\", \"parameters\": {\"name\": \"$rawNumberStr\"}}. Then use the returned phone number to send the WhatsApp message."
             }
 
             // WhatsApp's wa.me API requires numbers without the '+' symbol

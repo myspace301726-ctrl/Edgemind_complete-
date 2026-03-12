@@ -88,6 +88,8 @@ class AiChannelService {
     }
   }
 
+  Stream<String> getSttStream() => _sttController.stream;
+
   // 4. Core Response Streaming
   Stream<String> generateResponse({
     required List<Message> history,
@@ -95,6 +97,7 @@ class AiChannelService {
     List<String>? retrievedContext,
     String systemPrompt = 'You are EdgeMind, a helpful offline AI assistant.',
     double temperature = 0.7,
+    String? sessionId,
   }) async* {
     if (!Platform.isAndroid) {
       yield 'Platform not supported for local inference.';
@@ -114,6 +117,7 @@ class AiChannelService {
         'retrievedContext': retrievedContext ?? [],
         'systemPrompt': systemPrompt,
         'temperature': temperature,
+        if (sessionId != null) 'sessionId': sessionId,
       });
 
       await for (final event in _event.receiveBroadcastStream()) {

@@ -216,7 +216,7 @@ class _ChatInputState extends State<ChatInput> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   // Unified Attachment Menu Button (Hidden in Search Mode)
-                  if (_appMode != AppMode.search)
+                  if (_appMode != AppMode.search && _appMode != AppMode.tool)
                     IconButton(
                       onPressed: _isIdle ? _showAttachmentMenu : null,
                       padding: EdgeInsets.zero,
@@ -227,7 +227,7 @@ class _ChatInputState extends State<ChatInput> {
                   else
                     const SizedBox(width: 8), // Padding equivalent for search mode
                   
-                  if (_appMode != AppMode.search)
+                  if (_appMode != AppMode.search && _appMode != AppMode.tool)
                     const SizedBox(width: 8),
                     
                   _buildTextField(primaryColor),

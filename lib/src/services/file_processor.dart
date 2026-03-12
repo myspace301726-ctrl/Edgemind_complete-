@@ -20,8 +20,10 @@ class FileProcessor {
         
         if (status == 'INDEXED') return '[Document indexed successfully]';
         if (status == 'REPLACED') return '[Document content updated and re-indexed]';
-        if (status == 'SKIPPED') return '[Document already indexed (no changes)]';
-        if (status == 'EMPTY') return '[Document is empty, skipping index]';
+        if (status == 'SKIPPED') return '[ℹ️ This document is already indexed. No re-indexing needed.]';
+        if (status.startsWith('EMPTY')) return '[⚠️ ${status.replaceFirst('EMPTY: ', '')}]';
+        if (status.startsWith('LIMIT')) return '[⚠️ ${status.replaceFirst('LIMIT: ', '')}]';
+        if (status.startsWith('WARN_EMBED')) return '[⚠️ ${status.replaceFirst('WARN_EMBED: ', '')}]';
         if (status.startsWith('ERROR')) return '[Indexing failed: ${status.replaceFirst('ERROR: ', '')}]';
         
         return '[Index Status: $status]';

@@ -9,7 +9,8 @@ import '../../services/logger.dart';
 import 'registration_screen.dart';
 
 class ModelDownloadScreen extends StatefulWidget {
-  const ModelDownloadScreen({super.key});
+  final bool isFromSettings;
+  const ModelDownloadScreen({super.key, this.isFromSettings = false});
 
   @override
   State<ModelDownloadScreen> createState() => _ModelDownloadScreenState();
@@ -107,6 +108,12 @@ class _ModelDownloadScreenState extends State<ModelDownloadScreen> {
   }
 
   void _finishSetup() {
+    if (widget.isFromSettings) {
+      // Coming from Settings — just go back, don't trigger onboarding
+      Navigator.pop(context);
+      return;
+    }
+    // First-time onboarding flow
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => const RegistrationScreen()),
     );

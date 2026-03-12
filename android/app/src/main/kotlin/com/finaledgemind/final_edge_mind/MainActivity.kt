@@ -52,7 +52,8 @@ class MainActivity : FlutterActivity() {
                             call.argument("imagePath"), 
                             call.argument("retrievedContext") ?: emptyList(), 
                             call.argument("systemPrompt") ?: "Assistant", 
-                            (call.argument<Double>("temperature") ?: 0.7).toFloat()
+                            (call.argument<Double>("temperature") ?: 0.7).toFloat(),
+                            call.argument("sessionId")
                         )
                         res.success(null)
                     }

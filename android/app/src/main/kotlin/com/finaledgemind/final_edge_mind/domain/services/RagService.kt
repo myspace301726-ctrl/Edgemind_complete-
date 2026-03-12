@@ -30,6 +30,11 @@ class RagService(
             val fileName = file.name
             val sessionId = targetSessionId ?: VectorStore.GLOBAL_RAG_SESSION_ID
 
+            // Log warning if embedding model failed to load (but don't block indexing)
+            if (embedding.isUsingFallback) {
+                Log.w(TAG, "WARNING: Embedding model using hash fallback. Search quality may be degraded.")
+            }
+
             // 1. Calculate SHA-256 hash of the file
             val currentHash = calculateFileHash(file)
             if (currentHash == null) {
@@ -55,7 +60,7 @@ class RagService(
             val text = documentParser.extractText(path, mimeType, isRagMode)
             if (text.isBlank()) {
                 Log.w(TAG, "No text extracted from $path")
-                return "EMPTY"
+                return "EMPTY: Could not extract text from '${fileName}'. The file may be encrypted, image-only, or in an unsupported format."
             }
 
             // 4. Chunk and embed

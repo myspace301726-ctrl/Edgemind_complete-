@@ -13,6 +13,8 @@ class VoiceService {
   final _textStreamController = StreamController<String>.broadcast();
   bool _isSpeechAvailable = false;
 
+  bool _ttsInitialized = false;
+
   VoiceService._internal();
 
   Stream<String> get textStream => _textStreamController.stream;
@@ -26,9 +28,18 @@ class VoiceService {
       
       await _tts.setLanguage("en-US");
       await _tts.setPitch(1.0);
+      _ttsInitialized = true;
       LogService.info("[Voice] Voice Service Initialized");
     } catch (e) {
       LogService.error("[Voice] Voice Service Init Error: $e");
+    }
+  }
+
+  Future<void> _ensureTtsReady() async {
+    if (!_ttsInitialized) {
+      await _tts.setLanguage("en-US");
+      await _tts.setPitch(1.0);
+      _ttsInitialized = true;
     }
   }
 
@@ -71,6 +82,7 @@ class VoiceService {
   Future<void> speak(String text) async {
     if (text.isEmpty) return;
     try {
+      await _ensureTtsReady();
       await _tts.speak(text);
     } catch (e) {
       LogService.error("[Voice] TTS Error: $e");
@@ -78,7 +90,9 @@ class VoiceService {
   }
 
   Future<void> stop() async {
-    await _tts.stop();
+    if (_ttsInitialized) {
+      await _tts.stop();
+    }
   }
 }
 

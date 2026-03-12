@@ -18,6 +18,8 @@ class ToolRegistry(private val context: Context, private val ragService: RagServ
         register(WhatsAppTool(context))
         register(TorchTool(context))
         register(SearchDocumentsTool(ragService))
+        register(MusicTool(context))
+        register(NotesTool(context))
     }
 
     fun setPromptConfig(config: org.json.JSONObject) {
@@ -56,6 +58,7 @@ class ToolRegistry(private val context: Context, private val ragService: RagServ
             "sms" to listOf("send_sms", "search_contacts"),
             "text" to listOf("send_sms", "search_contacts"),
             "message" to listOf("send_sms", "send_whatsapp", "search_contacts"),
+        "send" to listOf("send_sms", "send_whatsapp", "send_email", "search_contacts"),
             "contact" to listOf("search_contacts"),
             "phone" to listOf("search_contacts"),
             "flashlight" to listOf("toggle_torch"),
@@ -68,6 +71,16 @@ class ToolRegistry(private val context: Context, private val ragService: RagServ
             "search" to listOf("search_documents"),
             "find" to listOf("search_documents", "search_contacts"),
             "document" to listOf("search_documents"),
+            "song" to listOf("play_music"),
+            "music" to listOf("play_music"),
+            "play" to listOf("play_music"),
+            "spotify" to listOf("play_music"),
+            "youtube" to listOf("play_music"),
+            "note" to listOf("create_note"),
+            "save" to listOf("create_note"),
+            "remember" to listOf("create_note"),
+            "write down" to listOf("create_note"),
+            "jot" to listOf("create_note"),
         )
 
         val matchedToolNames = mutableSetOf<String>()
@@ -110,7 +123,7 @@ class ToolRegistry(private val context: Context, private val ragService: RagServ
      * Executes a tool requested by the LLM.
      * @param toolCallJson The strict JSON string outputted by the LLM
      */
-    suspend fun executeTool(toolCallJson: String): String {
+    suspend fun executeTool(toolCallJson: String, currentSessionId: String? = null): String {
         return try {
             var parsed = false
             var element: JSONObject? = null
@@ -141,12 +154,17 @@ class ToolRegistry(private val context: Context, private val ragService: RagServ
                 ?: element
 
             if (actionName.isEmpty()) {
-                if (params.has("hour") || params.has("minute") || params.has("label")) actionName = "set_alarm"
-                else if (params.has("title") || params.has("date")) actionName = "add_calendar_event"
+                if (params.has("content") || params.has("title")) {
+                    // DISAMBIGUATION: If it has 'content', it's almost certainly a Note.
+                    // Calendar uses 'description' and 'title'.
+                    actionName = if (params.has("content")) "create_note" else "add_calendar_event"
+                }
+                else if (params.has("hour") || params.has("minute") || params.has("label")) actionName = "set_alarm"
                 else if (params.has("query")) actionName = "search_documents"
-                else if (params.has("to_email")) actionName = "send_email"
+                else if (params.has("to_email") || params.has("to")) actionName = "send_email"
                 else if (params.has("phone_number") && params.has("message") && params.optString("message_type") == "whatsapp") actionName = "send_whatsapp"
                 else if (params.has("phone_number") && params.has("message")) actionName = "send_sms"
+                else if (params.has("song")) actionName = "play_music"
                 else if (params.has("name")) actionName = "search_contacts"
                 else if (params.has("state")) actionName = "toggle_torch"
             }
@@ -158,6 +176,16 @@ class ToolRegistry(private val context: Context, private val ragService: RagServ
             val tool = tools[actionName]
             if (tool == null) {
                 return "Observation Error: Tool '$actionName' does not exist."
+            }
+
+            // Inject current session ID into params 
+            if (currentSessionId != null) {
+                params.put("_session_id", currentSessionId)
+            }
+
+            // Fix common parameter name variations for robustness
+            if (actionName == "send_email" && params.has("to") && !params.has("to_email")) {
+                params.put("to_email", params.getString("to"))
             }
 
             // Execute the tool and return the observation string back to the LLM
